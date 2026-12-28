@@ -6,9 +6,15 @@ for the current project in a separate terminal window.
 
 This is an unofficial plugin. It is not affiliated with or endorsed by OpenAI.
 
+Source code and issues: [GitHub](https://github.com/machine7y/CodexCliLauncher).
+
+![Codex CLI button in the Project view toolbar](doc/toolbar-button.png)
+
 ## Features
 
 Clicking the button opens a dropdown:
+
+![Codex CLI dropdown menu](doc/dropdown-menu.png)
 
 - **Run Codex CLI** runs plain `codex` in the project root.
 - **Run with Options...** opens a dialog with an editable command line, such
@@ -28,6 +34,8 @@ Clicking the button opens a dropdown:
   Codex CLI, so the project's own `AGENTS.md` and `.codex` settings may not be
   picked up at startup. **Create .codex** still uses the project folder. The
   choice is saved per project.
+
+![Run with Options dialog](doc/run-with-options-dialog.png)
 
 The saved command is stored per project in `.idea/codexCliLauncher.xml`.
 Outside quotes, Cyrillic letters that look like Latin ones (for example, `с`
@@ -127,26 +135,15 @@ and titled `v<version>` with the zip attached. It fails without publishing
 anything if the tests fail or if that tag already exists.
 
 With **Publish to JetBrains Marketplace** on, the workflow then uploads the zip
-from that release to Marketplace. This works only for updates and needs a
-one-time setup:
-
-1. Upload the first version by hand on the
-   [Marketplace website](https://plugins.jetbrains.com/plugin/add), with the
-   option off for that release.
-2. Set `MARKETPLACE_PLUGIN_ID` in `.github/workflows/release.yml` to the number
-   from the plugin's Marketplace URL.
-3. Add a repository secret named `PUBLISH_TOKEN` with a token from **My Tokens**
-   in your Marketplace profile.
-
-If the option is on and the ID or the token is missing, the workflow fails
-before publishing anything. A successful run means the update was uploaded;
+from that release to Marketplace. This needs a repository secret named
+`PUBLISH_TOKEN` with a token from **My Tokens** in your Marketplace profile. If
+the option is on and the token is missing, the workflow fails before publishing
+anything. A successful run means the update was uploaded;
 users see it after JetBrains approves it.
 
 If only the upload fails, the GitHub release stays published. Check the
 plugin's versions page on Marketplace first, in case the update did arrive.
-If it didn't, fix the cause and choose **Re-run failed jobs** on that run. A
-re-run uses the workflow file of the original commit, so if the plugin ID was
-wrong, correct it for the next version and upload this zip by hand.
+If it didn't, fix the cause and choose **Re-run failed jobs** on that run.
 
 ## License
 

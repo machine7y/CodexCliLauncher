@@ -6,4 +6,5 @@ Unofficial: not affiliated with or endorsed by OpenAI.
 
 ## Links
 
+- JetBrains Marketplace: https://plugins.jetbrains.com/plugin/37892-codex-cli-launcher
 - GitHub: https://github.com/machine7y/CodexCliLauncher

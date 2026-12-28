@@ -12,9 +12,8 @@ permissions:
   contents: write
 
 env:
-  # Placeholder: Marketplace assigns the numeric ID after the first upload, which is made by hand
-  # on the website. Replace it with the number from https://plugins.jetbrains.com/plugin/<ID>-...
-  MARKETPLACE_PLUGIN_ID: MARKETPLACE_PLUGIN_ID_TODO
+  # https://plugins.jetbrains.com/plugin/37892-codex-cli-launcher
+  MARKETPLACE_PLUGIN_ID: 37892
 
 concurrency:
   group: release
