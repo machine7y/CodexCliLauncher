@@ -1,0 +1,52 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+context: |
+  Codex CLI Launcher is a plugin for IntelliJ IDEA (and other IntelliJ-based IDEs, such as
+  Android Studio). It adds a button that launches Codex CLI for the current project straight
+  from the IDE in one action, so the user does not have to navigate to the folder, open a
+  terminal and type `codex` manually. It is unofficial and not affiliated with OpenAI.
+
+  Features:
+  - Run Codex CLI: launches `codex` in a separate terminal window.
+  - Run with Options: shows a dialog where the user edits the command line; it is saved per
+    project.
+  - Create .codex: creates the `.codex` folder in the project.
+  - Open Terminal Maximized: an IDE-wide setting that controls whether the terminal window
+    opens maximized.
+  - Run in Parent Folder: a per-project setting that launches Codex CLI one level above the
+    project folder.
+
+  Constraints:
+  - Windows, macOS and Linux are supported; only Windows can be tested by the maintainer.
+  - The repository must not mention the maintainer's other plugins.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

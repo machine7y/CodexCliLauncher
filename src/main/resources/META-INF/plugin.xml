@@ -1,0 +1,93 @@
+<idea-plugin>
+    <id>com.yuraw.codexcli</id>
+    <name>Codex CLI Launcher</name>
+    <vendor email="ktornax1@gmail.com" url="https://github.com/machine7y/CodexCliLauncher">yuraw</vendor>
+
+    <description><![CDATA[
+        <p>
+        Launches <a href="https://github.com/openai/codex">Codex CLI</a> for the
+        current project in a separate terminal window, from a button in the
+        Project view toolbar.
+        </p>
+
+        <p>The button opens a dropdown with:</p>
+        <ul>
+          <li><b>Run Codex CLI</b> runs <code>codex</code> in the project root.</li>
+          <li><b>Run with Options...</b> lets you edit the command line, such as
+              <code>codex resume --last</code> to continue the latest session or
+              <code>codex resume</code> to pick one. The command is saved per
+              project.</li>
+          <li><b>Create .codex</b> creates a <code>.codex</code> folder in the
+              project root.</li>
+          <li><b>Open Terminal Maximized</b> is a check box, on by default: when it
+              is off, the terminal opens at its normal size instead of maximized
+              (full screen on macOS). The choice applies to all projects.</li>
+          <li><b>Run in Parent Folder</b> is a check box, off by default: when it
+              is on, both run items start Codex CLI one level above the project
+              folder, so that folder becomes its working directory. The choice is
+              saved per project.</li>
+        </ul>
+
+        <p><b>Requirements</b></p>
+        <ul>
+          <li>The <code>codex</code> CLI installed and available on <code>PATH</code>.</li>
+          <li>Windows: opens a <code>cmd.exe</code> window.</li>
+          <li>macOS: opens Terminal.app. macOS asks once whether the IDE may control
+              Terminal; allow it.</li>
+          <li>Linux: uses the first terminal found among gnome-terminal, konsole,
+              xfce4-terminal, x-terminal-emulator, tilix, kitty, alacritty and xterm.</li>
+        </ul>
+
+        <p>
+        macOS and Linux are supported but not yet tested; please report problems
+        on GitHub.
+        </p>
+
+        <p>
+        This is an unofficial plugin and is not affiliated with or endorsed by
+        OpenAI.
+        </p>
+
+        <p>
+        Source code and issues:
+        <a href="https://github.com/machine7y/CodexCliLauncher">GitHub</a>
+        </p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <p><b>1.0.0</b></p>
+        <ul>
+          <li>Initial release.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.CodexCliBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.yuraw.codexcli.settings.CodexCliAppSettingsState"/>
+        <projectService serviceImplementation="com.yuraw.codexcli.settings.CodexCliSettingsState"/>
+    </extensions>
+
+    <actions>
+        <group id="CodexCli.MainGroup"
+               icon="/icons/codex.svg"
+               popup="true">
+            <add-to-group group-id="ProjectViewToolbar" anchor="first"/>
+
+            <action id="CodexCli.RunCodexCli"
+                    class="com.yuraw.codexcli.action.RunCodexCliAction"/>
+            <action id="CodexCli.RunCodexCliWithOptions"
+                    class="com.yuraw.codexcli.action.RunCodexCliWithOptionsAction"/>
+            <separator/>
+            <action id="CodexCli.CreateCodexFolder"
+                    class="com.yuraw.codexcli.action.CreateCodexFolderAction"/>
+            <separator/>
+            <action id="CodexCli.MaximizeTerminal"
+                    class="com.yuraw.codexcli.action.MaximizeTerminalAction"/>
+            <action id="CodexCli.RunInParentFolder"
+                    class="com.yuraw.codexcli.action.RunInParentFolderAction"/>
+        </group>
+    </actions>
+</idea-plugin>
